@@ -1,0 +1,101 @@
+/* ==========================================================================
+   가쿠로 — Design Tokens
+   옅은 라벤더 바탕 + 보라 강조 + 샛노란 고른 칸, 단서 칸은 짙은 보랏빛 먹색
+   밝게: :root 값 / 어둡게: 아래 [data-theme="dark"] 가 같은 변수를 다시 정한다
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Palette ------------------------------------------------------------- */
+  --paper:         #FBFAFE;   /* 바탕, 카드 */
+  --paper-warm:    #F1EEF8;   /* 한 단계 어두운 바탕(화면 배경, 보조 버튼) */
+  --paper-dark:    #E0DBEE;
+  --hairline:      #CFC8E0;
+
+  --cell:          #FFFFFF;   /* 판의 흰 칸 */
+  --accent:        #5B3FB5;   /* 주 버튼, 내가 넣은 숫자 */
+
+  --mark:          #E3A41F;   /* 고른 칸 덮개, 켜진 버튼 */
+  --on-mark:       #20172F;   /* 켜진 버튼 글자 */
+  --mark-light:    #B6A3EA;   /* 진행 막대 */
+
+  --coin:          #E8B23A;
+
+  --danger:        #B8332A;   /* 틀린 줄·겹친 숫자, 확인에서 틀린 칸 */
+
+  --ink:           #1E1730;
+  --ink-soft:      #463D5C;
+  --ink-mute:      #655C7B;
+
+  --grid:          #2A2338;   /* 판의 칸 사이 선 */
+  --clue-bg:       #2E2640;   /* 단서 칸 */
+  --clue-ink:      #F6F1FF;   /* 단서 숫자 */
+  --clue-line:     #8F85AA;   /* 단서 칸 대각선 */
+  --clue-bad:      #FFA494;   /* 넘치거나 틀린 줄의 단서 숫자 */
+
+  --scrim:         var(--ink);   /* 모달 뒤 덮개 */
+  --on-scrim:      var(--paper); /* 덮개 위 글자(카운트다운) */
+
+  /* Type ---------------------------------------------------------------- */
+  --font-display: "IBM Plex Sans KR", "Pretendard", sans-serif;
+  --font-body:    "IBM Plex Sans KR", "Pretendard", sans-serif;
+  --font-num:     "IBM Plex Sans KR", "Pretendard", sans-serif;
+  --font-mono:    "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Radius -------------------------------------------------------------- */
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --r-full: 999px;
+
+  /* 게임 허브 목록(hub.js) — 이 게임 색을 가리키는 --hub-* 변수, 새 색은 두지 않는다 */
+  --hub-backdrop:    color-mix(in srgb, var(--scrim) 40%, transparent);
+  --hub-surface:     var(--paper);
+  --hub-surface-alt: var(--paper-warm);
+  --hub-text:        var(--ink);
+  --hub-text-mute:   var(--ink-mute);
+  --hub-line:        var(--hairline);
+  --hub-accent:      var(--accent);
+  --hub-accent-text: var(--paper);
+  --hub-button-bg:   var(--paper-warm);
+  --hub-button-text: var(--ink);
+  --hub-radius:      var(--r-md);
+  --hub-font:        var(--font-body);
+}
+
+/* 어둡게 — 깊은 가지색 밤 바탕, 밝은 라일락 강조, 단서 칸은 거의 검게 */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper:         #17131F;
+  --paper-warm:    #100D16;
+  --paper-dark:    #2A2338;
+  --hairline:      #3A3249;
+
+  --cell:          #2B2438;
+  --accent:        #BBA6FF;
+
+  --mark:          #F0B844;
+  --on-mark:       #1A1422;
+  --mark-light:    #6D58B8;
+
+  --coin:          #E8B23A;
+
+  --danger:        #FF7B72;
+
+  --ink:           #EEEAF6;
+  --ink-soft:      #C3BCD3;
+  --ink-mute:      #9A91AD;
+
+  --grid:          #4A4160;
+  --clue-bg:       #0C0A11;
+  --clue-ink:      #E9E2FA;
+  --clue-line:     #5C5275;
+  --clue-bad:      #FF8C80;
+
+  --scrim:         #05040A;
+  --on-scrim:      var(--ink);
+
+  --hub-backdrop:    color-mix(in srgb, var(--scrim) 60%, transparent);
+}
