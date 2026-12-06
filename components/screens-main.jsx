@@ -159,8 +159,8 @@ function MainScreen({ user, offline = false, onSolo, onMulti, onRecords, onLogin
         {!Coins.persistent() && <p style={MS_note}>로그인하면 코인이 남아요</p>}
       </div>
       {offline && <p style={{ ...MS_note, color: 'var(--danger)' }}>서버에 닿지 않아 지금은 혼자만 할 수 있어요.</p>}
-      <PrimaryButton onClick={onSolo}>혼자</PrimaryButton>
-      <PrimaryButton variant="secondary" onClick={multi} disabled={offline}>같이</PrimaryButton>
+      <PrimaryButton onClick={onSolo}>싱글플레이</PrimaryButton>
+      <PrimaryButton variant="secondary" onClick={multi} disabled={offline}>멀티플레이</PrimaryButton>
       <PrimaryButton variant="secondary" onClick={onRecords} disabled={offline}>기록</PrimaryButton>
 
       <div style={{ marginTop: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -234,7 +234,7 @@ function StartScreen({ pick, onStart, onBack }) {
   const pickRules = on => { writeRulesPref(on); setRules(on); };
   return (
     <ScreenPage>
-      <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 26, fontWeight: 700, color: 'var(--ink)', textAlign: 'center', margin: 0 }}>혼자</h1>
+      <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 26, fontWeight: 700, color: 'var(--ink)', textAlign: 'center', margin: 0 }}>싱글플레이</h1>
       <SizeLevelPicker size={size} level={level} onSize={setSize} onLevel={setLevel} />
       <ChoiceRow label="틀린 줄 표시 (합이 넘치거나 숫자가 겹치면 빨갛게)" name="rules" options={[[true, '켜기'], [false, '끄기']]} value={rules} onChange={pickRules} />
       <PrimaryButton onClick={() => onStart({ size, level })}>시작</PrimaryButton>
